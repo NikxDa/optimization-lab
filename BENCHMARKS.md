@@ -85,6 +85,47 @@ Average times:
 
 # intersection task 2 optimized
 
+```
+nik@Niks-MacBook-Pro raytracer % ./benchmark.sh ./build/native_release/raytracer_triangle_normal 10 -width 150 -height 100
+============================================
+Benchmark: raytracer_triangle_normal
+Runs: 10
+Arguments: -width 150 -height 100
+============================================
+
+Run 1/10:
+  Real: 6.67s  User: 6.64s  Sys: 0.01s
+Run 2/10:
+  Real: 6.66s  User: 6.62s  Sys: 0.01s
+Run 3/10:
+  Real: 6.71s  User: 6.68s  Sys: 0.01s
+Run 4/10:
+  Real: 6.71s  User: 6.67s  Sys: 0.01s
+Run 5/10:
+  Real: 6.70s  User: 6.65s  Sys: 0.01s
+Run 6/10:
+  Real: 6.82s  User: 6.76s  Sys: 0.01s
+Run 7/10:
+  Real: 6.75s  User: 6.63s  Sys: 0.01s
+Run 8/10:
+  Real: 6.64s  User: 6.59s  Sys: 0.01s
+Run 9/10:
+  Real: 6.87s  User: 6.73s  Sys: 0.01s
+Run 10/10:
+  Real: 6.66s  User: 6.60s  Sys: 0.01s
+
+============================================
+Summary:
+============================================
+Total runs: 10
+
+Average times:
+  Real: 6.719s
+  User: 6.657s
+  Sys:  .010s
+============================================
+```
+
 # explanation of files
 
 ⏺ The CMakeLists.txt produces four binaries from different scene configurations:

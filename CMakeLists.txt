@@ -52,6 +52,8 @@ set(GEOMETRYLIB_SOURCES
 	src/vector_inst.cpp
 	src/optimized_ray_triangle_intersection.cpp
 	src/optimized_ray_triangle_intersection_inst.cpp
+	src/moller_trumbore_intersection.cpp
+	src/moller_trumbore_intersection_inst.cpp
 )
 
 # Add raytracer source files for executables

@@ -11,6 +11,7 @@
 #include "obj_loader.h"
 #include "obj_to_triangle.h"
 #include "optimized_ray_triangle_intersection.h"
+#include "moller_trumbore_intersection.h"
 
 std::vector<Argument> arguments = {
     Argument({"-no_samples"}, false, ArgumentType::PREFIX_VALUE, std::optional<int>(1),
@@ -218,8 +219,11 @@ int main(int argc, char *argv[])
     // TriangleIntersectionPolicy3f::currentIntersectionPolicy = &intersectionPolicy;
 
     // Initialize optimized ray-triangle intersection policy
-    OptimizedRayTriangleIntersection<float, 3> optimized = OptimizedRayTriangleIntersection<float, 3>{};
-    TriangleIntersectionPolicy3f::currentIntersectionPolicy = &optimized;
+    // OptimizedRayTriangleIntersection<float, 3> optimized = OptimizedRayTriangleIntersection<float, 3>{};
+    // TriangleIntersectionPolicy3f::currentIntersectionPolicy = &optimized;
+
+    MollerTrumboreIntersection<float, 3> moller_trumbore = MollerTrumboreIntersection<float, 3>{};
+    TriangleIntersectionPolicy3f::currentIntersectionPolicy = &moller_trumbore;
 
     std::vector<Light3f> lights = {// for whitted style only
                                    Light3f(Vector3f{5, 5, -5}, Vector3f{1.0f, 1.0f, 1.0f}, Color<float>{1.0f, 1.0f, 1.0f}),
