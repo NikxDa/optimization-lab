@@ -1,4 +1,4 @@
-# intersection task 1 optimized
+# intersection unoptimized
 
 ```
 nik@Niks-MacBook-Pro raytracer % ./benchmark.sh ./build/native_release/raytracer_triangle_normal 10 -width 150 -height 100
@@ -41,4 +41,72 @@ Average times:
 ============================================
 ```
 
-# intersection unoptimized
+# intersection task 1 optimized
+
+```
+============================================
+Benchmark: raytracer_triangle_normal
+Runs: 10
+Arguments: -width 150 -height 100
+============================================
+
+Run 1/10:
+  Real: 19.37s  User: 19.12s  Sys: 0.05s
+Run 2/10:
+  Real: 19.63s  User: 19.24s  Sys: 0.05s
+Run 3/10:
+  Real: 19.65s  User: 19.43s  Sys: 0.04s
+Run 4/10:
+  Real: 19.56s  User: 19.35s  Sys: 0.04s
+Run 5/10:
+  Real: 22.38s  User: 19.32s  Sys: 0.07s
+Run 6/10:
+  Real: 19.79s  User: 19.41s  Sys: 0.05s
+Run 7/10:
+  Real: 19.49s  User: 19.35s  Sys: 0.04s
+Run 8/10:
+  Real: 19.41s  User: 19.23s  Sys: 0.04s
+Run 9/10:
+  Real: 19.52s  User: 19.31s  Sys: 0.04s
+Run 10/10:
+  Real: 19.79s  User: 19.43s  Sys: 0.04s
+
+============================================
+Summary:
+============================================
+Total runs: 10
+
+Average times:
+  Real: 19.859s
+  User: 19.319s
+  Sys:  .046s
+============================================
+```
+
+# intersection task 2 optimized
+
+# explanation of files
+
+⏺ The CMakeLists.txt produces four binaries from different scene configurations:
+
+  1. raytracer_main - Basic Whitted-style raytracer
+    - Renders spheres (3 colored + 1 ground sphere)
+    - Uses Raytracer with traditional lighting (2 light sources)
+    - KD-tree acceleration for spheres
+    - Includes glass/reflective materials
+  2. raytracer_path_tracer - Path tracing renderer
+    - Renders spheres with global illumination
+    - Uses PathTracer instead of Raytracer (line 76)
+    - No explicit lights - uses emissive materials on spheres
+    - Physically-based rendering with multiple bounces (depth=10)
+  3. raytracer_triangle - Cornell box scene
+    - Renders triangles forming a Cornell box
+    - Procedurally creates walls and objects using geom::create_prisma
+    - Uses Raytracer<float, Triangle3f> with traditional lighting
+    - Hit/shadow buffers enabled by default (lines 19-22)
+  4. raytracer_triangle_normal - OBJ model loader
+    - Loads triangles from OBJ files (default: teapot)
+    - Supports normal interpolation (TriangleWithNormals3f)
+    - Auto-calculates camera position from bounding box (lines 71-91)
+    - Adds Cornell box around loaded model
+    - Accepts -wavefront parameter for custom models
