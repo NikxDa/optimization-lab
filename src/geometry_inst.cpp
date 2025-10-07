@@ -45,14 +45,16 @@ template std::vector<Triangle<float, 3> > create_prisma<float>(
 
 template class Ray<float, 2>;
 template class Ray<float, 3>;
-template struct Intersection<float, 2>;
-template struct Intersection<float, 3>;
-template struct Sphere<float, 2>;
-template struct Sphere<float, 3>;
-template class Triangle<float,2>;
-template class Triangle<float,3>;
-template class TriangleWithNormals<float,2>;
-template class TriangleWithNormals<float,3>;
+// Commented out to avoid duplicate explicit instantiation errors with Clang
+// (member functions are already explicitly instantiated above)
+// template struct Intersection<float, 2>;
+// template struct Intersection<float, 3>;
+// template struct Sphere<float, 2>;
+// template struct Sphere<float, 3>;
+// template class Triangle<float,2>;
+// template class Triangle<float,3>;
+// template class TriangleWithNormals<float,2>;
+// template class TriangleWithNormals<float,3>;
 template class TriangleIntersectionPolicy<float, 2>;
 template class TriangleIntersectionPolicy<float, 3>;
 

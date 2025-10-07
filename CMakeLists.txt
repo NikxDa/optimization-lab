@@ -76,7 +76,7 @@ endforeach()
 add_executable(Test ${TEST_SOURCES})
 
 # Link against GeometryLib and GTest
-target_link_libraries(Test GeometryLib gtest gtest_main)
+target_link_libraries(Test GeometryLib GTest::gtest GTest::gtest_main)
 enable_testing()
 include(GoogleTest)
 gtest_discover_tests(Test)
