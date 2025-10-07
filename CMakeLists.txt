@@ -50,6 +50,8 @@ set(GEOMETRYLIB_SOURCES
 	src/shading_algorithms.cpp
 	src/statistics.cpp
 	src/vector_inst.cpp
+	src/optimized_ray_triangle_intersection.cpp
+	src/optimized_ray_triangle_intersection_inst.cpp
 )
 
 # Add raytracer source files for executables

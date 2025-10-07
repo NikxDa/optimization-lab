@@ -6,6 +6,7 @@
 #include <fstream>
 #include "statistics.h"
 #include "argument_parser.h"
+#include "optimized_ray_triangle_intersection.h"
 
 std::vector<Argument> arguments = {
           Argument({"-no_samples"}, false, ArgumentType::PREFIX_VALUE, std::optional<int>(1),
@@ -39,10 +40,15 @@ void init(int argc, char *argv[] ) {
 
 int main(int argc, char *argv[] ) {
     if (Argument::checkHelpFlag(argc, argv, arguments)) {
-        return 0;  
+        return 0;
     }
-	
+
 	init(argc, argv);
+
+	// Initialize optimized ray-triangle intersection policy
+	OptimizedRayTriangleIntersection<float, 3> optimized = OptimizedRayTriangleIntersection<float, 3>{};
+	TriangleIntersectionPolicy3f::currentIntersectionPolicy = &optimized;
+
     // Camera setup
     Camera3f camera(Vector3f{0, 0, 4}, Vector3f{0, 0, -1}, Vector3f{0, 1, 0}, 45.0f * M_PI / 180.0f, 1.0f, "perspective");
 
