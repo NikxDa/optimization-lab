@@ -34,7 +34,6 @@ const T& Vector<T, Dim>::operator[](size_t i) const {
 
 template<typename T, size_t Dim>
 Vector<T, Dim> Vector<T, Dim>::operator+(const Vector& other) const {
-    assert(other.Dim == Dim); 
     Vector result(Dim); 
     for (size_t i = 0; i < data.size(); ++i) {
         result[i] = data[i] + other[i];
@@ -44,7 +43,6 @@ Vector<T, Dim> Vector<T, Dim>::operator+(const Vector& other) const {
 
 template<typename T, size_t Dim>
 Vector<T, Dim> Vector<T, Dim>::operator-(const Vector& other) const {
-    assert(other.Dim == Dim); 
     Vector result(Dim); 
     for (size_t i = 0; i < data.size(); ++i) {
         result[i] = data[i] - other[i];
@@ -55,7 +53,6 @@ Vector<T, Dim> Vector<T, Dim>::operator-(const Vector& other) const {
 
 template<typename T, size_t Dim>
 Vector<T, Dim> & Vector<T, Dim>::operator+=(const Vector& other) {
-    assert(other.Dim == Dim); 
     for (size_t i = 0; i < data.size(); ++i) {
         data[i] += other[i];
     }
@@ -64,7 +61,6 @@ Vector<T, Dim> & Vector<T, Dim>::operator+=(const Vector& other) {
 	
 template<typename T, size_t Dim>
 Vector<T, Dim> Vector<T, Dim>::operator*(const Vector& other) const {
-    assert(other.Dim == Dim);
     Vector result(Dim);
     for (size_t i = 0; i < data.size(); ++i) {
         result[i] = data[i] * other[i];
@@ -76,7 +72,6 @@ Vector<T, Dim> Vector<T, Dim>::operator*(const Vector& other) const {
 
 template<typename T, size_t Dim>
 Vector<T, Dim> & Vector<T, Dim>::operator-=(const Vector& other) {
-    assert(other.Dim == Dim); 
     for (size_t i = 0; i < data.size(); ++i) {
         data[i] -= other[i];
     }
@@ -113,7 +108,6 @@ Vector<T, Dim> Vector<T, Dim>::operator-() const {
 
 template<typename T, size_t Dim>
 bool Vector<T, Dim>::operator==(const Vector<T, Dim>& rhs) const {
-    assert(rhs.Dim == Dim);
     for (size_t i = 0; i < Dim; ++i) {
         if (std::abs(data[i] - rhs.data[i]) > std::numeric_limits<T>::epsilon()) {
             return false;
@@ -129,7 +123,6 @@ bool Vector<T, Dim>::operator!=(const Vector<T, Dim>& rhs)  const {
 
 template<typename T, size_t Dim>
 T Vector<T, Dim>::dot(const Vector& other) const {
-    assert(other.Dim == Dim);
     T result{}; 
     for (size_t i = 0; i < Dim; ++i) {
         result += data[i] * other[i];
@@ -169,7 +162,6 @@ Vector<U, D> operator*(U scalar, const Vector<U, D>& vec) {
 template<typename T, size_t Dim>
 Vector<T, Dim> Vector<T, Dim>::cross(const Vector & other) const {
     assert(Dim == 3);
-    assert(other.Dim == Dim);
 	if (Dim == 3) {
 		return Vector<T, Dim>{
 			data[1] * other[2] - data[2] * other[1],
@@ -196,13 +188,11 @@ Vector<T, Dim> Vector<T, Dim>::project_onto(const Vector& other) const {
 
 template<typename T, size_t Dim>
 bool Vector<T, Dim>::is_orthogonal_to(const Vector& other) const {
-    assert(other.Dim == Dim);
     return std::abs(this->dot(other)) < std::numeric_limits<T>::epsilon();
 }
 
 template<typename T, size_t Dim>
 bool Vector<T, Dim>::are_orthonormal(const Vector& v1, const Vector& v2) {
-	assert(v1.Dim == Dim && v2.Dim == Dim);
     return v1.is_orthogonal_to(v2) && std::abs(v1.length() - T{1}) < std::numeric_limits<T>::epsilon() && std::abs(v2.length() - T{1}) < std::numeric_limits<T>::epsilon();
 }
 
