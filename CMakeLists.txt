@@ -11,9 +11,6 @@
 #    cmake --build .  --clean-first
 cmake_minimum_required(VERSION 3.13)
 
-set(CMAKE_C_COMPILER "gcc-13")
-set(CMAKE_CXX_COMPILER "g++-13")
-
 project(Raytracing)
 
 set(CMAKE_CXX_STANDARD 20)
