@@ -8,7 +8,33 @@
 
 
 namespace math {
-	
+
+/**
+ * @brief Base class for Vector with optional SIMD padding.
+ *
+ * This template class provides storage for vector data. By default, it allocates
+ * exactly Dim elements. For 3D vectors, a specialization pads the storage to 4 elements
+ * to enable SIMD vectorization using 128-bit registers.
+ *
+ * @tparam T The scalar type of the vector components.
+ * @tparam Dim The dimension of the vector.
+ * @tparam PadForSIMD Whether to pad storage (automatically true for Dim == 3).
+ */
+template<typename T, size_t Dim, bool PadForSIMD = (Dim == 3)>
+class VectorBase {
+protected:
+    static constexpr size_t StorageSize = Dim; // No padding
+    std::array<T, StorageSize> data;
+};
+
+// Partial specialization for SIMD padding (Dim == 3)
+template<typename T, size_t Dim>
+class VectorBase<T, Dim, true> {
+protected:
+    static constexpr size_t StorageSize = 4; // Pad to 4 elements
+    std::array<T, StorageSize> data;
+};
+
 /**
  * @brief A template class representing an N-dimensional mathematical vector.
  * 
@@ -21,11 +47,11 @@ namespace math {
  * @tparam Dim The positive integer representing the dimension of the vector space.
  */
 template<typename T, size_t Dim>
-class Vector 
+class Vector : public VectorBase<T, Dim>
 {
-   std::array<T, Dim> data; ///< Stores the components of the vector.
-
 public:
+    using VectorBase<T, Dim>::data; // Make 'data' accessible
+    using VectorBase<T, Dim>::StorageSize; // Make 'StorageSize' accessible
 
     /**
      * @brief Default constructor.

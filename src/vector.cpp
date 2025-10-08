@@ -34,18 +34,18 @@ const T& Vector<T, Dim>::operator[](size_t i) const {
 
 template<typename T, size_t Dim>
 Vector<T, Dim> Vector<T, Dim>::operator+(const Vector& other) const {
-    Vector result(Dim); 
-    for (size_t i = 0; i < data.size(); ++i) {
-        result[i] = data[i] + other[i];
+    Vector result(Dim);
+    for (size_t i = 0; i < StorageSize; ++i) {
+        result.data[i] = data[i] + other.data[i];
     }
     return result;
 }
 
 template<typename T, size_t Dim>
 Vector<T, Dim> Vector<T, Dim>::operator-(const Vector& other) const {
-    Vector result(Dim); 
-    for (size_t i = 0; i < data.size(); ++i) {
-        result[i] = data[i] - other[i];
+    Vector result(Dim);
+    for (size_t i = 0; i < StorageSize; ++i) {
+        result.data[i] = data[i] - other.data[i];
     }
     return result;
 }
@@ -53,8 +53,8 @@ Vector<T, Dim> Vector<T, Dim>::operator-(const Vector& other) const {
 
 template<typename T, size_t Dim>
 Vector<T, Dim> & Vector<T, Dim>::operator+=(const Vector& other) {
-    for (size_t i = 0; i < data.size(); ++i) {
-        data[i] += other[i];
+    for (size_t i = 0; i < StorageSize; ++i) {
+        data[i] += other.data[i];
     }
     return *this;
 }
@@ -62,8 +62,8 @@ Vector<T, Dim> & Vector<T, Dim>::operator+=(const Vector& other) {
 template<typename T, size_t Dim>
 Vector<T, Dim> Vector<T, Dim>::operator*(const Vector& other) const {
     Vector result(Dim);
-    for (size_t i = 0; i < data.size(); ++i) {
-        result[i] = data[i] * other[i];
+    for (size_t i = 0; i < StorageSize; ++i) {
+        result.data[i] = data[i] * other.data[i];
     }
     return result;
 }
@@ -72,8 +72,8 @@ Vector<T, Dim> Vector<T, Dim>::operator*(const Vector& other) const {
 
 template<typename T, size_t Dim>
 Vector<T, Dim> & Vector<T, Dim>::operator-=(const Vector& other) {
-    for (size_t i = 0; i < data.size(); ++i) {
-        data[i] -= other[i];
+    for (size_t i = 0; i < StorageSize; ++i) {
+        data[i] -= other.data[i];
     }
     return *this;
 }
@@ -81,8 +81,8 @@ Vector<T, Dim> & Vector<T, Dim>::operator-=(const Vector& other) {
 template<typename T, size_t Dim>
 Vector<T, Dim> Vector<T, Dim>::operator*(T scalar) const {
     Vector result;
-    for (size_t i = 0; i < data.size(); ++i) {
-        result[i] = data[i] * scalar;
+    for (size_t i = 0; i < StorageSize; ++i) {
+        result.data[i] = data[i] * scalar;
     }
     return result;
 }
@@ -91,8 +91,8 @@ template<typename T, size_t Dim>
 Vector<T, Dim> Vector<T, Dim>::operator/(T scalar) const {
     assert(scalar != 0);
     Vector result;
-    for (size_t i = 0; i < data.size(); ++i) {
-        result[i] = data[i] / scalar;
+    for (size_t i = 0; i < StorageSize; ++i) {
+        result.data[i] = data[i] / scalar;
     }
     return result;
 }
@@ -100,8 +100,8 @@ Vector<T, Dim> Vector<T, Dim>::operator/(T scalar) const {
 template<typename T, size_t Dim>
 Vector<T, Dim> Vector<T, Dim>::operator-() const {
     Vector result;
-    for (size_t i = 0; i < data.size(); ++i) {
-        result[i] = -data[i];
+    for (size_t i = 0; i < StorageSize; ++i) {
+        result.data[i] = -data[i];
     }
     return result;
 }
