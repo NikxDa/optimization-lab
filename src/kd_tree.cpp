@@ -4,9 +4,11 @@
 #include <limits>
 #include "statistics.h"
 
-template<typename T, size_t Dim, typename ObjType>
-AABB<T, Dim> calculateAABB(const std::vector<std::shared_ptr<ObjType>>& objects) {
-    if (objects.empty()) {
+template <typename T, size_t Dim, typename ObjType>
+AABB<T, Dim> calculateAABB(const std::vector<std::shared_ptr<ObjType>> &objects)
+{
+    if (objects.empty())
+    {
         // Handle case where there are no triangles in the vector
         return AABB<T, Dim>(Vector<T, Dim>(0), Vector<T, Dim>(0));
     }
@@ -17,9 +19,11 @@ AABB<T, Dim> calculateAABB(const std::vector<std::shared_ptr<ObjType>>& objects)
     Vector<T, Dim> max = firstAABB.max;
 
     // Now iterate through the rest of the triangles, expanding min and max as needed
-    for (size_t i = 1; i < objects.size(); ++i) {
+    for (size_t i = 1; i < objects.size(); ++i)
+    {
         AABB<T, Dim> currentAABB = objects[i]->getAABB();
-        for (size_t j = 0; j < Dim; ++j) {
+        for (size_t j = 0; j < Dim; ++j)
+        {
             min[j] = std::min(min[j], currentAABB.min[j]);
             max[j] = std::max(max[j], currentAABB.max[j]);
         }
@@ -28,21 +32,25 @@ AABB<T, Dim> calculateAABB(const std::vector<std::shared_ptr<ObjType>>& objects)
     return AABB<T, Dim>(min, max);
 }
 
-template<typename F, size_t D, typename O>
-std::ostream& operator<<(std::ostream& os, const KDTree<F, D, O>& tree) {
+template <typename F, size_t D, typename O>
+std::ostream &operator<<(std::ostream &os, const KDTree<F, D, O> &tree)
+{
     os << "KD-Tree Structure:" << std::endl;
     tree.printTree(os, tree.root.get(), 0);
     return os;
 }
 
-template<typename T, size_t Dim, typename ObjType>
-void KDTree<T, Dim, ObjType>::printTree(std::ostream& os, const Node* node, size_t depth) const {
-    if (node == nullptr) {
+template <typename T, size_t Dim, typename ObjType>
+void KDTree<T, Dim, ObjType>::printTree(std::ostream &os, const Node *node, size_t depth) const
+{
+    if (node == nullptr)
+    {
         return;
     }
 
     // Print indentation for current depth
-    for (size_t i = 0; i < depth; i++) {
+    for (size_t i = 0; i < depth; i++)
+    {
         os << "  ";
     }
 
@@ -50,52 +58,145 @@ void KDTree<T, Dim, ObjType>::printTree(std::ostream& os, const Node* node, size
     os << "Node at depth " << depth << std::endl;
     os << "  Split Axis: " << node->split_axis << std::endl;
     os << "  Split Point: ";
-    for (size_t i = 0; i < Dim; i++) {
+    for (size_t i = 0; i < Dim; i++)
+    {
         os << node->split_point[i] << " ";
     }
     os << std::endl;
     os << "  Objects: " << node->objects.size() << std::endl;
-    for (const auto& obj : node->objects) {
+    for (const auto &obj : node->objects)
+    {
         os << "    Object: " << obj << std::endl;
     }
 
     // Recursively print left and right child nodes
-    if (node->left != nullptr) {
+    if (node->left != nullptr)
+    {
         os << "  Left Child:" << std::endl;
         printTree(os, node->left.get(), depth + 1);
     }
 
-    if (node->right != nullptr) {
+    if (node->right != nullptr)
+    {
         os << "  Right Child:" << std::endl;
         printTree(os, node->right.get(), depth + 1);
     }
 }
-template<typename T, size_t Dim, typename ObjType>
-void KDTree<T, Dim, ObjType>::buildTree(std::vector<std::shared_ptr<ObjType>>& objects, size_t depth, std::unique_ptr<Node>& node) {
-	node->aabb = calculateAABB<T, Dim, ObjType>(objects);
-	// no kd tree implemented yet
-	node->objects = objects;
-	node->aabb_nodes = node->aabb;
+template <typename T, size_t Dim, typename ObjType>
+void KDTree<T, Dim, ObjType>::buildTree(std::vector<std::shared_ptr<ObjType>> &objects, size_t depth, std::unique_ptr<Node> &node)
+{
+    // Calculate bounding box for all objects in this node
+    node->aabb = calculateAABB<T, Dim, ObjType>(objects);
+
+    // Base case: Create leaf node if we have few enough objects
+    if (objects.size() <= 10)
+    {
+        node->objects = objects;
+        node->aabb_nodes = node->aabb;
+        return;
+    }
+
+    // Choose split axis based on depth (round-robin through dimensions)
+    size_t split_axis = depth % Dim;
+    node->split_axis = split_axis;
+
+    // Sort objects by centroid along the split axis and find median
+    std::sort(objects.begin(), objects.end(),
+              [split_axis](const std::shared_ptr<ObjType> &a, const std::shared_ptr<ObjType> &b)
+              {
+                  return a->getCentroid()[split_axis] < b->getCentroid()[split_axis];
+              });
+
+    size_t median_idx = objects.size() / 2;
+    T split_value = objects[median_idx]->getCentroid()[split_axis];
+    node->split_point = objects[median_idx]->getCentroid();
+
+    // Partition objects into three groups: left, right, or straddling the split plane
+    std::vector<std::shared_ptr<ObjType>> left_objs, right_objs, straddling_objs;
+    for (const auto &obj : objects)
+    {
+        auto aabb = obj->getAABB();
+        if (aabb.max[split_axis] < split_value)
+        {
+            left_objs.push_back(obj);
+        }
+        else if (aabb.min[split_axis] > split_value)
+        {
+            right_objs.push_back(obj);
+        }
+        else
+        {
+            straddling_objs.push_back(obj);
+        }
+    }
+
+    // Store objects that straddle the split plane in this node
+    node->objects = straddling_objs;
+    node->aabb = calculateAABB<T, Dim, ObjType>(objects);
+    node->aabb_nodes = calculateAABB<T, Dim, ObjType>(straddling_objs);
+
+    // Recursively build left and right subtrees
+    if (!left_objs.empty())
+    {
+        node->left = std::make_unique<Node>();
+        statistic::stat.kd_tree_no_of_nodes_created++;
+        buildTree(left_objs, depth + 1, node->left);
+    }
+    if (!right_objs.empty())
+    {
+        node->right = std::make_unique<Node>();
+        statistic::stat.kd_tree_no_of_nodes_created++;
+        buildTree(right_objs, depth + 1, node->right);
+    }
 }
 
-template<typename T, size_t Dim, typename ObjType>
-void KDTree<T, Dim, ObjType>::build(std::vector<std::shared_ptr<ObjType>>& objects, const std::string& strategy) {
-    all_objects = objects; 
+template <typename T, size_t Dim, typename ObjType>
+void KDTree<T, Dim, ObjType>::build(std::vector<std::shared_ptr<ObjType>> &objects, const std::string &strategy)
+{
+    all_objects = objects;
     root = std::make_unique<Node>();
+    statistic::stat.kd_tree_no_of_nodes_created++;
     buildTree(all_objects, 0, root);
 }
- 
 
-template<typename T, size_t Dim, typename ObjType>
-ObjectIntersection<T, Dim, ObjType> KDTree<T, Dim, ObjType>::nearestIntersection(const Ray<T, Dim>& ray, const Node* node, ObjectIntersection<T, Dim, ObjType> best, bool stopOnFirstIntersection,  int depth)  {
-    // no kd tree implemented yet
-    best = SpatialStructure<T, Dim, ObjType>::bruteForceNearestIntersection(ray, node->objects, best, stopOnFirstIntersection);
- 
+template <typename T, size_t Dim, typename ObjType>
+ObjectIntersection<T, Dim, ObjType> KDTree<T, Dim, ObjType>::nearestIntersection(const Ray<T, Dim> &ray, const Node *node, ObjectIntersection<T, Dim, ObjType> best, bool stopOnFirstIntersection, int depth)
+{
+    // Skip empty or null nodes
+    if (!node || node->objects.empty())
+        return best;
+
+    // Early exit if ray doesn't intersect this node's bounding box
+    auto box_hit = node->aabb.intersects(ray, best.t);
+    if (!box_hit.hit)
+        return best;
+
+    // Recursively check left child
+    if (node->left)
+    {
+        best = nearestIntersection(ray, node->left.get(), best, stopOnFirstIntersection, depth + 1);
+        if (stopOnFirstIntersection && best.hit)
+            return best;
+    }
+
+    // Recursively check right child
+    if (node->right)
+    {
+        best = nearestIntersection(ray, node->right.get(), best, stopOnFirstIntersection, depth + 1);
+        if (stopOnFirstIntersection && best.hit)
+            return best;
+    }
+
+    // Check objects stored in this node (objects that straddle the split plane)
+    best = SpatialStructure<T, Dim, ObjType>::bruteForceNearestIntersection(
+        ray, node->objects, best, stopOnFirstIntersection);
+
     return best;
 }
 
-template<typename T, size_t Dim, typename ObjType>
-ObjectIntersection<T, Dim, ObjType> KDTree<T, Dim, ObjType>::nearestIntersection(const Ray<T, Dim>& ray, ObjectIntersection<T, Dim, ObjType> best, bool stopOnFirstIntersection,  int depth)  {
-	  return nearestIntersection(ray, root.get(), best, stopOnFirstIntersection, depth);
+template <typename T, size_t Dim, typename ObjType>
+ObjectIntersection<T, Dim, ObjType> KDTree<T, Dim, ObjType>::nearestIntersection(const Ray<T, Dim> &ray, ObjectIntersection<T, Dim, ObjType> best, bool stopOnFirstIntersection, int depth)
+{
+    // Public interface: start traversal from root node
+    return nearestIntersection(ray, root.get(), best, stopOnFirstIntersection, depth);
 }
-

@@ -245,8 +245,8 @@ int main(int argc, char *argv[])
 
     std::cout << "no of triangles: " << triangles.size() << ", bytes used " << sizeof(TriangleWithNormals3f) * triangles.size() << std::endl;
 
-    // auto structure =  structure = std::make_shared<KDTree<float, 3, TriangleWithNormals3f>>();
-    auto structure = std::make_shared<BruteForce<float, 3, TriangleWithNormals3f>>();
+    auto structure = std::make_shared<KDTree<float, 3, TriangleWithNormals3f>>();
+    // auto structure = std::make_shared<BruteForce<float, 3, TriangleWithNormals3f>>();
     structure->build(triangles);
 
     Raytracer<float, TriangleWithNormals3f> raytracer(structure, statistic::stat.get<int>("no_samples"), 10);
