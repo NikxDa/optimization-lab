@@ -58,7 +58,7 @@ build() {
     extra_flags+=("-DCMAKE_CXX_FLAGS=-mcpu=apple-m1 $opt_level")
   else
     # Use Apple Silicon optimizations for builds
-    extra_flags+=("-DCMAKE_CXX_FLAGS=-mcpu=apple-m1")
+    extra_flags+=("-DCMAKE_CXX_FLAGS=-mcpu=apple-m1 -O3")
   fi
 
   # Create build directory based on build type (convert to lowercase)

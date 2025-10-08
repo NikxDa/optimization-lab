@@ -1,33 +1,33 @@
 # intersection unoptimized
 
 ```
-nik@Niks-MacBook-Pro raytracer % ./benchmark.sh ./build/native_release/raytracer_triangle_normal 10 -width 150 -height 100
+nik@Niks-MacBook-Pro raytracer % ./benchmark.sh ./build/native_release/raytracer_triangle_normal 10 -width 200 -height 150
 ============================================
 Benchmark: raytracer_triangle_normal
 Runs: 10
-Arguments: -width 150 -height 100
+Arguments: -width 200 -height 150
 ============================================
 
 Run 1/10:
-  Real: 24.72s  User: 24.55s  Sys: 0.08s
+  Real: 51.90s  User: 51.46s  Sys: 0.08s
 Run 2/10:
-  Real: 24.59s  User: 24.39s  Sys: 0.08s
+  Real: 50.85s  User: 50.69s  Sys: 0.08s
 Run 3/10:
-  Real: 24.99s  User: 24.69s  Sys: 0.11s
+  Real: 53.82s  User: 50.77s  Sys: 0.15s
 Run 4/10:
-  Real: 24.72s  User: 24.59s  Sys: 0.08s
+  Real: 51.54s  User: 50.88s  Sys: 0.15s
 Run 5/10:
-  Real: 24.41s  User: 24.30s  Sys: 0.08s
+  Real: 52.33s  User: 50.78s  Sys: 0.23s
 Run 6/10:
-  Real: 24.68s  User: 24.49s  Sys: 0.09s
+  Real: 51.33s  User: 50.75s  Sys: 0.18s
 Run 7/10:
-  Real: 24.57s  User: 24.43s  Sys: 0.08s
+  Real: 51.25s  User: 50.79s  Sys: 0.18s
 Run 8/10:
-  Real: 24.67s  User: 24.48s  Sys: 0.09s
+  Real: 51.34s  User: 50.97s  Sys: 0.19s
 Run 9/10:
-  Real: 24.55s  User: 24.41s  Sys: 0.09s
+  Real: 51.84s  User: 51.22s  Sys: 0.19s
 Run 10/10:
-  Real: 24.91s  User: 24.72s  Sys: 0.09s
+  Real: 51.38s  User: 50.90s  Sys: 0.15s
 
 ============================================
 Summary:
@@ -35,41 +35,42 @@ Summary:
 Total runs: 10
 
 Average times:
-  Real: 24.681s
-  User: 24.505s
-  Sys:  .087s
+  Real: 51.758s
+  User: 50.921s
+  Sys:  .158s
 ============================================
 ```
 
 # intersection task 1 optimized
 
 ```
+nik@Niks-MacBook-Pro raytracer % ./benchmark.sh ./build/native_release/raytracer_triangle_normal 10 -width 200 -height 150
 ============================================
 Benchmark: raytracer_triangle_normal
 Runs: 10
-Arguments: -width 150 -height 100
+Arguments: -width 200 -height 150
 ============================================
 
 Run 1/10:
-  Real: 19.37s  User: 19.12s  Sys: 0.05s
+  Real: 41.06s  User: 39.94s  Sys: 0.27s
 Run 2/10:
-  Real: 19.63s  User: 19.24s  Sys: 0.05s
+  Real: 40.86s  User: 40.19s  Sys: 0.23s
 Run 3/10:
-  Real: 19.65s  User: 19.43s  Sys: 0.04s
+  Real: 40.32s  User: 39.82s  Sys: 0.24s
 Run 4/10:
-  Real: 19.56s  User: 19.35s  Sys: 0.04s
+  Real: 40.30s  User: 39.99s  Sys: 0.16s
 Run 5/10:
-  Real: 22.38s  User: 19.32s  Sys: 0.07s
+  Real: 40.10s  User: 39.77s  Sys: 0.16s
 Run 6/10:
-  Real: 19.79s  User: 19.41s  Sys: 0.05s
+  Real: 40.65s  User: 40.22s  Sys: 0.18s
 Run 7/10:
-  Real: 19.49s  User: 19.35s  Sys: 0.04s
+  Real: 39.95s  User: 39.81s  Sys: 0.07s
 Run 8/10:
-  Real: 19.41s  User: 19.23s  Sys: 0.04s
+  Real: 39.94s  User: 39.83s  Sys: 0.06s
 Run 9/10:
-  Real: 19.52s  User: 19.31s  Sys: 0.04s
+  Real: 39.91s  User: 39.81s  Sys: 0.06s
 Run 10/10:
-  Real: 19.79s  User: 19.43s  Sys: 0.04s
+  Real: 39.91s  User: 39.80s  Sys: 0.06s
 
 ============================================
 Summary:
@@ -77,42 +78,42 @@ Summary:
 Total runs: 10
 
 Average times:
-  Real: 19.859s
-  User: 19.319s
-  Sys:  .046s
+  Real: 40.300s
+  User: 39.918s
+  Sys:  .149s
 ============================================
 ```
 
 # intersection task 2 optimized
 
 ```
-nik@Niks-MacBook-Pro raytracer % ./benchmark.sh ./build/native_release/raytracer_triangle_normal 10 -width 150 -height 100
+nik@Niks-MacBook-Pro raytracer % ./benchmark.sh ./build/native_release/raytracer_triangle_normal 10 -width 200 -height 150
 ============================================
 Benchmark: raytracer_triangle_normal
 Runs: 10
-Arguments: -width 150 -height 100
+Arguments: -width 200 -height 150
 ============================================
 
 Run 1/10:
-  Real: 6.67s  User: 6.64s  Sys: 0.01s
+  Real: 14.36s  User: 14.05s  Sys: 0.05s
 Run 2/10:
-  Real: 6.66s  User: 6.62s  Sys: 0.01s
+  Real: 14.24s  User: 13.97s  Sys: 0.10s
 Run 3/10:
-  Real: 6.71s  User: 6.68s  Sys: 0.01s
+  Real: 14.13s  User: 14.03s  Sys: 0.06s
 Run 4/10:
-  Real: 6.71s  User: 6.67s  Sys: 0.01s
+  Real: 14.37s  User: 14.12s  Sys: 0.09s
 Run 5/10:
-  Real: 6.70s  User: 6.65s  Sys: 0.01s
+  Real: 14.24s  User: 14.01s  Sys: 0.09s
 Run 6/10:
-  Real: 6.82s  User: 6.76s  Sys: 0.01s
+  Real: 14.42s  User: 14.22s  Sys: 0.09s
 Run 7/10:
-  Real: 6.75s  User: 6.63s  Sys: 0.01s
+  Real: 14.20s  User: 14.09s  Sys: 0.05s
 Run 8/10:
-  Real: 6.64s  User: 6.59s  Sys: 0.01s
+  Real: 14.33s  User: 14.09s  Sys: 0.08s
 Run 9/10:
-  Real: 6.87s  User: 6.73s  Sys: 0.01s
+  Real: 14.36s  User: 14.04s  Sys: 0.07s
 Run 10/10:
-  Real: 6.66s  User: 6.60s  Sys: 0.01s
+  Real: 14.13s  User: 14.01s  Sys: 0.05s
 
 ============================================
 Summary:
@@ -120,9 +121,9 @@ Summary:
 Total runs: 10
 
 Average times:
-  Real: 6.719s
-  User: 6.657s
-  Sys:  .010s
+  Real: 14.278s
+  User: 14.063s
+  Sys:  .073s
 ============================================
 ```
 
