@@ -276,7 +276,7 @@ public:
 template<typename T, size_t Dim>
 class TriangleWithNormals : public Triangle<T, Dim> {
 public:
-    Vector<T, Dim> normals[3]; // One normal per vertex	
+    std::unique_ptr<std::array<Vector<T, Dim>, 3>> normals; // One normal per vertex	
 	
 	/**
      * @brief Constructor for TriangleWithNormals.
@@ -290,16 +290,16 @@ public:
      * @param is_ccw Whether the vertices are in counter-clockwise order (default true).
 	 * @param mat The material of this object.
      */
-    TriangleWithNormals(const Vector<T, Dim>& v1, const Vector<T, Dim>& v2, const Vector<T, Dim>& v3, 
-                        const Vector<T, Dim>& n1, const Vector<T, Dim>& n2, const Vector<T, Dim>& n3, 
-                        bool is_ccw = true, const std::shared_ptr<BaseMaterial>& mat = std::make_shared<BaseMaterial>()) 
-        : Triangle<T, Dim>(v1, v2, v3, is_ccw, mat) , normals{ n1, n2, n3} {
+    TriangleWithNormals(const Vector<T, Dim>& v1, const Vector<T, Dim>& v2, const Vector<T, Dim>& v3,
+                        const Vector<T, Dim>& n1, const Vector<T, Dim>& n2, const Vector<T, Dim>& n3,
+                        bool is_ccw = true, const std::shared_ptr<BaseMaterial>& mat = std::make_shared<BaseMaterial>())
+        : Triangle<T, Dim>(v1, v2, v3, is_ccw, mat), normals(std::make_unique<std::array<Vector<T, Dim>, 3>>(std::array<Vector<T, Dim>, 3>{n1, n2, n3})) {
 		}
     
 	TriangleWithNormals(const Triangle<T, Dim> & triangle) : Triangle<T, Dim>(triangle.vertices[0], triangle.vertices[1], triangle.vertices[2], triangle.ccw, triangle.getMaterial())
 	{
 	   auto normal = (this->vertices[1] - this->vertices[0]).cross(this->vertices[2] - this->vertices[0]).normalized();
-	   normals[0] = normals[1] = normals[2] = normal;
+	   normals = std::make_unique<std::array<Vector<T, Dim>, 3>>(std::array<Vector<T, Dim>, 3>{normal, normal, normal});
 	}
 	/**
      * @brief Determines if and where this triangle with normals intersects with the given ray.
@@ -322,11 +322,11 @@ public:
     Vector<T, Dim> getCentroid() const;
 	
 	Vector<T, Dim> getNormal(size_t i) const {
-		return normals[i];
+		return (*normals)[i];
 	}
-		
+
 	Vector<T, Dim> & getNormal(size_t i)  {
-        return normals[i];
+        return (*normals)[i];
 	}
 	
 	Vector<T, Dim> getNormal(Intersection<T, Dim> & intersection) const {
