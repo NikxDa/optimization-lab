@@ -171,18 +171,46 @@ ObjectIntersection<T, Dim, ObjType> KDTree<T, Dim, ObjType>::nearestIntersection
     if (!box_hit.hit)
         return best;
 
-    // Recursively check left child
-    if (node->left)
+    // Determine which side of the split plane the ray origin is on
+    size_t split_axis = node->split_axis;
+    T ray_origin_component = ray.get_origin()[split_axis];
+    T split_value = node->split_point[split_axis];
+    T ray_direction_component = ray.get_direction()[split_axis];
+
+    // Determine near and far children based on ray origin
+    Node* near_child = nullptr;
+    Node* far_child = nullptr;
+    bool check_far_child = false;
+
+    if (ray_origin_component < split_value)
     {
-        best = nearestIntersection(ray, node->left.get(), best, stopOnFirstIntersection, depth + 1);
+        // Ray starts on the left side
+        near_child = node->left.get();
+        far_child = node->right.get();
+        // Only check far (right) child if ray direction points right (positive direction)
+        check_far_child = ray_direction_component > 0;
+    }
+    else
+    {
+        // Ray starts on the right side
+        near_child = node->right.get();
+        far_child = node->left.get();
+        // Only check far (left) child if ray direction points left (negative direction)
+        check_far_child = ray_direction_component < 0;
+    }
+
+    // Recursively check near child first
+    if (near_child)
+    {
+        best = nearestIntersection(ray, near_child, best, stopOnFirstIntersection, depth + 1);
         if (stopOnFirstIntersection && best.hit)
             return best;
     }
 
-    // Recursively check right child
-    if (node->right)
+    // Only check far child if ray direction points towards it
+    if (far_child && check_far_child)
     {
-        best = nearestIntersection(ray, node->right.get(), best, stopOnFirstIntersection, depth + 1);
+        best = nearestIntersection(ray, far_child, best, stopOnFirstIntersection, depth + 1);
         if (stopOnFirstIntersection && best.hit)
             return best;
     }

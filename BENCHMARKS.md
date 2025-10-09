@@ -152,3 +152,44 @@ Average times:
     - Auto-calculates camera position from bounding box (lines 71-91)
     - Adds Cornell box around loaded model
     - Accepts -wavefront parameter for custom models
+  
+# pruning teil 1
+
+nik@Niks-MacBook-Pro raytracer % ./benchmark.sh ./build/native_release/raytracer_triangle_normal 10 -width 200 -height 150
+============================================
+Benchmark: raytracer_triangle_normal
+Runs: 10
+Arguments: -width 200 -height 150
+============================================
+
+Run 1/10:
+  Real: 1.72s  User: 1.70s  Sys: 0.01s
+Run 2/10:
+  Real: 1.71s  User: 1.70s  Sys: 0.00s
+Run 3/10:
+  Real: 1.77s  User: 1.72s  Sys: 0.00s
+Run 4/10:
+  Real: 1.70s  User: 1.68s  Sys: 0.00s
+Run 5/10:
+  Real: 1.72s  User: 1.71s  Sys: 0.00s
+Run 6/10:
+  Real: 1.68s  User: 1.67s  Sys: 0.00s
+Run 7/10:
+  Real: 1.72s  User: 1.70s  Sys: 0.01s
+Run 8/10:
+  Real: 1.72s  User: 1.70s  Sys: 0.01s
+Run 9/10:
+  Real: 1.72s  User: 1.70s  Sys: 0.01s
+Run 10/10:
+  Real: 1.71s  User: 1.69s  Sys: 0.01s
+
+============================================
+Summary:
+============================================
+Total runs: 10
+
+Average times:
+  Real: 1.717s
+  User: 1.697s
+  Sys:  .005s
+============================================
