@@ -205,9 +205,32 @@ ObjectIntersection<T, Dim, ObjType> KDTree<T, Dim, ObjType>::nearestIntersection
         best = nearestIntersection(ray, near_child, best, stopOnFirstIntersection, depth + 1);
         if (stopOnFirstIntersection && best.hit)
             return best;
+
+        // Second optimization: if we found an intersection in the near child,
+        // check if it's still on the same side of the split plane as the ray origin
+        if (best.hit && check_far_child)
+        {
+            // Calculate the intersection point's component along the split axis
+            T intersection_component = ray.get_origin()[split_axis] + best.t * ray.get_direction()[split_axis];
+
+            // If intersection is on the same side of split plane as ray origin (in near half),
+            // we can skip the far child since any intersection there would be further away
+            if (ray_origin_component < split_value)
+            {
+                // Ray started on left side, check if intersection is still on left
+                if (intersection_component < split_value)
+                    check_far_child = false;
+            }
+            else
+            {
+                // Ray started on right side, check if intersection is still on right
+                if (intersection_component > split_value)
+                    check_far_child = false;
+            }
+        }
     }
 
-    // Only check far child if ray direction points towards it
+    // Only check far child if ray direction points towards it and no near intersection blocks it
     if (far_child && check_far_child)
     {
         best = nearestIntersection(ray, far_child, best, stopOnFirstIntersection, depth + 1);
